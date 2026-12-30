@@ -10,9 +10,11 @@ before this package can bind.
 
 Builds (1.0.11.0+): `./build.sh` = release (`/O2`, no Trace/breadcrumbs/
 heartbeat; registry only `FtChipId`/`FtFwVersion`/`FtDriverVersion` once
-at init) → `Ft3683Touch.sys`. `FT_DIAG=1 ./build.sh` = diag (`/Od`, full
+at init) → `Ft3683Touch-unsigned.sys`. `FT_DIAG=1 ./build.sh` = diag (`/Od`, full
 1.0.10.1 diagnostics: §3b `Ft*` values, `FTBRCRMB`/`FTHEARTB`) →
-`build/diag/Ft3683Touch.sys`. Both signed; PDB beside each `.sys`.
+`build/diag/Ft3683Touch-unsigned.sys`. Both use the sibling `GarnetKit`
+or the integration toolchain. Signing is optional: with `SIGN_PFX` and
+the signing prerequisites, the script also produces `Ft3683Touch.sys`.
 1.0.12.0: donor-cleanup only (renames, dead code removed), same touch
 path as 1.0.11.0; no `HKLM\SYSTEM\TOUCH\Settings` read any more.
 1.0.13.0 adds bounded runtime recovery and storm re-arm. 1.0.14.0 masks the

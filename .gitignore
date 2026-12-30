@@ -1,0 +1,5 @@
+/build/
+/*.sys
+/*.pdb
+/*.obj
+/*.lib

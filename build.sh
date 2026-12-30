@@ -1,9 +1,9 @@
 #!/bin/sh
 # Build Ft3683Touch.sys (KMDF 1.15, ARM64) with the verified Linux toolchain.
 # Adapted from drivers/minipep/build.sh; no device access, no network.
-# Default = release (/O2, diagnostics compiled out) -> ./Ft3683Touch.sys.
+# Default = release (/O2, diagnostics compiled out) -> ./Ft3683Touch-unsigned.sys.
 # FT_DIAG=1 ./build.sh = diag (/Od, Trace/breadcrumbs/heartbeat/registry
-# telemetry) -> build/diag/Ft3683Touch.sys.
+# telemetry) -> build/diag/Ft3683Touch-unsigned.sys.
 set -eu
 D=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 FT_DIAG=${FT_DIAG:-0}
@@ -15,6 +15,7 @@ fi
 mkdir -p "$B" "$OUT"
 rm -f "$OUT/Ft3683Touch.sys"  # AGENTS.md: drop signed .sys before rebuild
 T=$D/../../tools/kmdf_toolchain
+if [ -f "$D/../GarnetKit/SOURCES.txt" ]; then T=$D/../GarnetKit; fi
 WDK=$T/wdk/c
 SDK=$T/sdk/c
 OSB=$T/osslsigncode-pkg/usr/bin/osslsigncode
