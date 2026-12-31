@@ -30,7 +30,7 @@ Prerequisite: test signing + your test certificate already in
 `LocalMachine\My`/`Root`/`TrustedPublisher` on the device (setup:
 `drivers/minipep/INSTALL.md`; same cert, do not repeat the import if already
 done for minipep). `build.sh` signs the SYS on Linux with a PFX of that same
-certificate; rules and PFX export: [`docs/DRIVER_KIT.md#signing`](../../docs/DRIVER_KIT.md#signing).
+certificate; rules and PFX export: [`docs/DRIVER_KIT.md#signing`](https://github.com/GarnetWoA/GarnetWoA/blob/main/docs/DRIVER_KIT.md#signing).
 The maintainer's `CN=GARNET TEST SIGNING 2020` is not distributed.
 
 Run every command from one elevated PowerShell session over SSH, in the
